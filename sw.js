@@ -1,0 +1,7 @@
+var C="prayer-v8",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-32.png","favicon-48.png","fonts/carlito-400.woff2","fonts/carlito-700.woff2","fonts/noto-ar-400.woff2","fonts/noto-ar-700.woff2","fonts/noto-ar-800.woff2","azan.mp3"];
+self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
+self.addEventListener("fetch",function(e){if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(function(r){var cp=r.clone();caches.open(C).then(function(c){c.put(e.request,cp)});return r}).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match("index.html")})}))});
+function stopAll(){return self.clients.matchAll({includeUncontrolled:true,type:"window"}).then(function(l){l.forEach(function(c){c.postMessage({t:"stopAzan"})});return l})}
+self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(stopAll().then(function(l){if(e.action!=="stop"){if(l.length&&l[0].focus)return l[0].focus();return self.clients.openWindow("./index.html")}}))});
+self.addEventListener("notificationclose",function(e){e.waitUntil(stopAll())});
