@@ -253,10 +253,11 @@ function checkAzan(T,sec,z){
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;box.display="flex"});
   window.addEventListener("appinstalled",function(){dp=null;box.display="none"});
-  if(ios)box.display="flex";
+  box.display="flex";
   btn.onclick=function(){
     if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;box.display="none"})}
     else if(ios){alert("في Safari: اضغط زرار المشاركة ثم اختار «إضافة إلى الشاشة الرئيسية».")}
+    else{alert("من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لو مش ظاهرة يبقى التطبيق متثبت قبل كده.")}
   };
 })();
 /* ===== فتح لينك المصدر في المتصفح الأساسي ===== */
