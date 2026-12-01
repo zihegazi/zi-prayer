@@ -121,9 +121,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
 .zring{position:relative;width:min(100%,clamp(170px,36vh,320px));aspect-ratio:1}
 .zring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .zring circle{fill:none;stroke-width:5}
-.zring .tr{stroke:var(--line)}
-.zring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .15s}
-.zcount{position:absolute;inset:9%;border-radius:50%;border:1px solid var(--line);background:linear-gradient(145deg,var(--hero1),var(--hero2));color:var(--hero-text);font:inherit;font-weight:800;font-size:clamp(40px,9vh,72px);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-variant-numeric:tabular-nums;transition:transform .06s}
+.zring .tr{stroke:var(--gold-soft)}
+.zring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .15s}
+.zcount{position:absolute;inset:9%;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(145deg,var(--hero1),var(--hero2));color:var(--hero-text);font:inherit;font-weight:800;font-size:clamp(40px,9vh,72px);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-variant-numeric:tabular-nums;transition:transform .06s}
 .zcount:active{transform:scale(.96)}
 .zstats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .zst{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 4px;text-align:center}
@@ -134,10 +134,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
 .zbtn.on{border-color:var(--accent)}
 .zbtn.tg:not(.on){color:var(--muted)}
 .zbtn.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.zcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
+.zcard{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
 .zcard.tap{cursor:pointer;touch-action:manipulation}
-.zcard.next{background:var(--accent-soft);border-color:var(--accent)}
-.zcard.fin{opacity:.5}
+.zcard.next{border-color:var(--gold)}
+.zcard.fin{border-color:var(--gold)}
 .ztx{font-size:clamp(18px,3.1vh,23px);line-height:2;text-align:center}
 .zct{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:2px}
 .zct b{color:var(--text);font-size:15px;font-variant-numeric:tabular-nums}
@@ -183,6 +183,26 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   .znav button{padding:6px 2px 5px;gap:1px}
   .znav .zi{font-size:20px}
 }
+/* ===== الذهبي: دائرة المسبحة وتعبئة إطار الذكر ===== */
+:root{--gold:#c9a227;--gold-soft:rgba(201,162,39,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#d4af37;--gold-soft:rgba(212,175,55,.26)}}
+:root[data-theme="dark"]{--gold:#d4af37;--gold-soft:rgba(212,175,55,.26)}
+.zcard.tap::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:var(--p,0%);background:var(--gold-soft);transition:width .18s ease;pointer-events:none}
+.zcard.tap>*{position:relative}
+/* ===== صفحة الإعدادات (بدل النافذة العايمة) ===== */
+#pgSet .panel{border:0;background:transparent;max-width:none;max-height:none;overflow:visible;padding:0 0 6px;display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
+#pgSet .panel h3{text-align:center;margin:2px 0 0;font-size:18px}
+.zsec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.zsh{font-weight:800;font-size:14px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+#pgSet .panel label{margin:12px 0 6px}
+#pgSet .panel .chk{margin-top:10px}
+#pgSet .panel select{padding:11px 12px}
+#pgSet .rw input,#pgSet .grid3 input{font-size:16px;padding:9px 8px}
+#pgSet .done{margin-top:4px}
+@media (min-width:700px){#pgSet{max-width:640px}}
+@media (min-width:1000px){#pgSet{max-width:900px}#pgSet .panel{grid-template-columns:1fr 1fr}#pgSet .panel h3,#pgSet .done{grid-column:1/-1}}
+@media (max-width:360px){.znav button{font-size:10px}}
+.zsrc{font-size:11px;color:var(--muted);text-align:center;margin-top:3px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -246,7 +266,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   </div>
   <div class="zsub" id="zAProg"></div>
   <div class="zcol" id="zAList"></div>
-  <div class="zrow"><button class="zbtn" id="zAReset">إعادة العدّ</button></div>
+  <div class="zrow"><button class="zbtn" id="zAReset">إعادة العدّ</button><button class="zbtn tg on" id="zAVib">اهتزاز</button><button class="zbtn tg on" id="zASnd">صوت</button></div>
   <div class="zsub">اضغط على الذكر لتعدّه · الصيغ مأخوذة من الأذكار المشهورة، راجع مصدرك للتأكد</div>
 </div>
 
@@ -254,18 +274,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   <div class="zcol" id="zWBox"></div>
 </div>
 
-<nav class="znav" id="zNav">
-  <button data-p="pray" class="on"><span class="zi"></span>المواقيت</button>
-  <button data-p="tasbih"><span class="zi"></span>المسبحة</button>
-  <button data-p="ayah"><span class="zi"></span>الآية</button>
-  <button data-p="adhkar"><span class="zi"></span>الأذكار</button>
-  <button data-p="wird"><span class="zi"></span>الورد</button>
-</nav>
-</div>
-<button id="stopFloat" aria-label="إيقاف الأذان"></button>
-
-<div class="ov" id="ov"><div class="panel">
+<div class="pg zpg" id="pgSet"><div class="panel">
   <h3>الإعدادات</h3>
+  <div class="zsec"><div class="zsh">الموقع</div>
   <div class="g2">
     <div><label>الدولة</label><select id="sCountry"></select></div>
     <div><label>المدينة</label><select id="sCity"></select></div>
@@ -273,6 +284,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   <label>الموقع الحالي: <span id="locName"></span></label>
   <div class="rw"><button class="inst sm" id="gps">📍 تحديد موقعي</button><button class="inst sm" id="lst">رجوع للقائمة</button></div>
   <div class="rw"><input id="lat" type="number" step="any" placeholder="خط العرض"><input id="lon" type="number" step="any" placeholder="خط الطول"><button class="inst sm" id="setll" style="width:auto">تطبيق</button></div>
+  </div>
+  <div class="zsec"><div class="zsh">حساب المواقيت</div>
   <div class="g2">
     <div><label>حساب الفجر والعشاء</label><select id="sMethod"></select></div>
     <div><label>حساب العصر</label><select id="sAsr"></select></div>
@@ -281,6 +294,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   </div>
   <label>تعديل المواقيت وإقامة الصلاة (دقائق)</label>
   <div class="grid3" id="adjTbl"></div>
+  </div>
+  <div class="zsec"><div class="zsh">العرض والأذان</div>
   <div class="g2 chks">
     <label class="chk"><input type="checkbox" id="cAzan"> أذان الصلوات (غير الفجر)</label>
     <label class="chk"><input type="checkbox" id="cFajr"> أذان الفجر</label>
@@ -288,7 +303,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
     <label class="chk"><input type="checkbox" id="cSec"> الثواني</label>
     <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="cExtra"> الإمساك والضحى وثلث الليل الأخير</label>
   </div>
-  <label>تذكيرات المسبحة (إشعارات)</label>
+  <label>صوت الأذان: <span id="fname">الأذان الافتراضي</span></label>
+  <input type="file" id="fileIn" accept="audio/*" style="display:none">
+  <div class="rw"><button class="inst sm" id="pick">اختيار ملف</button><button class="inst sm" id="defA">الافتراضي</button><button class="inst sm" id="test">تجربة</button></div>
+  </div>
+  <div class="zsec"><div class="zsh">تذكيرات المسبحة (إشعارات)</div>
   <div class="g2 chks">
     <label class="chk"><input type="checkbox" id="zRm"> أذكار الصباح</label>
     <label class="chk"><input type="checkbox" id="zRe"> أذكار المساء</label>
@@ -297,11 +316,22 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   </div>
   <div class="rw"><button class="inst sm" id="zRtest">تجربة إشعار</button></div>
   <div class="zsub" style="margin-top:6px">الصباح بعد الفجر بنص ساعة، والمساء بعد العصر بربع ساعة. الإشعارات بتشتغل والتطبيق مفتوح أو شغّال في الخلفية.</div>
-  <label>صوت الأذان: <span id="fname">الأذان الافتراضي</span></label>
-  <input type="file" id="fileIn" accept="audio/*" style="display:none">
-  <div class="rw"><button class="inst sm" id="pick">اختيار ملف</button><button class="inst sm" id="defA">الافتراضي</button><button class="inst sm" id="test">تجربة</button></div>
-  <button class="done" id="done">تم</button>
+  </div>
+  <button class="done" id="done">رجوع للمواقيت</button>
 </div></div>
+
+<nav class="znav" id="zNav">
+  <button data-p="pray" class="on"><span class="zi"></span>المواقيت</button>
+  <button data-p="tasbih"><span class="zi"></span>المسبحة</button>
+  <button data-p="ayah"><span class="zi"></span>الآية</button>
+  <button data-p="adhkar"><span class="zi"></span>الأذكار</button>
+  <button data-p="wird"><span class="zi"></span>الورد</button>
+  <button data-p="set"><span class="zi"></span>الإعدادات</button>
+</nav>
+</div>
+<button id="stopFloat" aria-label="إيقاف الأذان"></button>
+
+<div class="ov" id="ov"></div>
 
 <script>
 /* ===== الإعدادات الافتراضية: عدّل من هنا ===== */
@@ -606,7 +636,7 @@ function zsave(){try{localStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
 function chkDay(){
   var t=tday(),ch=false;
   if(Z.day!==t){Z.day=t;Z.dayTotal=0;ch=true}
-  if(!Z.ad||Z.ad.day!==t){Z.ad={day:t,m:{},e:{}};ch=true}
+  if(!Z.ad||Z.ad.day!==t||Z.ad.v!==2){Z.ad={day:t,v:2,m:{},e:{}};ch=true}
   if(ch)zsave();
   return ch;
 }
@@ -618,6 +648,7 @@ var ZI={
   tasbih:svg('<circle cx="12" cy="4" r="1.5"/><circle cx="18" cy="7.5" r="1.5"/><circle cx="18" cy="14.5" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="6" cy="14.5" r="1.5"/><circle cx="6" cy="7.5" r="1.5"/><path d="M12 19.5V22"/>'),
   ayah:svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/>'),
   adhkar:ICONS.sunrise,
+  set:ICONS.gear,
   wird:svg('<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>')
 };
 var nbs=document.querySelectorAll("#zNav button"),ni;
@@ -650,26 +681,31 @@ var AY=[
 ["الشرح","5-6","فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا"]
 ];
 
-/* الأذكار: [النص، العدد، b=صباح ومساء / m=صباح فقط / e=مساء فقط] */
+/* الأذكار: [النص، العدد، b=صباح ومساء / m=صباح فقط / e=مساء فقط، المصدر والدرجة] */
 var AD=[
-["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,"b"],
-["قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",3,"b"],
-["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",3,"b"],
-["قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"b"],
-["أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ",1,"m"],
-["أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا",1,"e"],
-["اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",1,"m"],
-["اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",1,"e"],
-["اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",1,"b"],
-["رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",3,"b"],
-["حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7,"b"],
-["بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",3,"b"],
-["اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ",3,"b"],
-["أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",3,"e"],
-["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100,"b"],
-["لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",10,"b"],
-["أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",100,"b"],
-["اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ",10,"b"]
+["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,"b","رواه الحاكم"],
+["قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",3,"b","رواه أبو داود"],
+["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",3,"b","رواه أبو داود"],
+["قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"b","رواه أبو داود"],
+["أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",1,"m","رواه مسلم"],
+["أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",1,"e","رواه مسلم"],
+["اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",1,"m","رواه الترمذي وأبو داود"],
+["اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",1,"e","رواه الترمذي وأبو داود"],
+["اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",1,"m","رواه أبو داود"],
+["اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",1,"e","رواه أبو داود"],
+["اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",1,"b","سيد الاستغفار · رواه البخاري"],
+["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",1,"b","رواه أبو داود"],
+["اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ",3,"b","أبو داود (5090) · إسناده حسن عند الألباني، وفيه كلام في راويه جعفر بن ميمون"],
+["رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",3,"b","رواه الترمذي · حسن"],
+["حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7,"b","موقوف على أبي الدرداء، رواه أبو داود · جوّد إسناده ابن باز وضعّفه الألباني"],
+["بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",3,"b","رواه الترمذي"],
+["أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",3,"e","رواه الترمذي"],
+["يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",1,"b","رواه الحاكم"],
+["اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",1,"m","رواه ابن ماجه"],
+["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",3,"b","رواه مسلم"],
+["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100,"b","رواه مسلم (2692) · صباحًا ومساءً"],
+["لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",10,"b","ورد ×10 بعد الفجر ومثله مساءً · صححه الألباني. وورد ×100 مرة في اليوم في الصحيحين"],
+["أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",100,"b","ذكرته بعض مختصرات الحصن (الطبراني) · لم أتحقق من درجته"]
 ];
 
 /* السور وعدد آياتها (٦٢٣٦ آية) */
@@ -698,7 +734,7 @@ function beep(f,d){
 function vib(p){if(Z.vib&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
 
 /* ---------- التنقل بين الصفحات ---------- */
-var renders={pray:function(){},tasbih:rT,ayah:rAy,adhkar:rAd,wird:rW};
+var renders={pray:function(){},tasbih:rT,ayah:rAy,adhkar:rAd,wird:rW,set:function(){}};
 var akind=null;
 function cap(p){return p.charAt(0).toUpperCase()+p.slice(1)}
 function defKind(){
@@ -717,6 +753,10 @@ function go(p){
   if(p==="tasbih")revealChip();
   zStopSync();
 }
+/* الإعدادات صفحة كاملة بدل النافذة العايمة */
+$("gear").onclick=function(){go("set")};
+$("done").addEventListener("click",function(){go("pray")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ZPG==="set")go("pray")});
 $("zNav").onclick=function(e){var b=e.target.closest("button");if(b)go(b.getAttribute("data-p"))};
 setInterval(function(){if(chkDay()&&ZPG!=="pray")renders[ZPG]()},30000);
 
@@ -730,6 +770,10 @@ function revealChip(){var el=chBox.children[Z.cur];if(el&&el.scrollIntoView){try
 chBox.onclick=function(e){var i=e.target.getAttribute("data-i");if(i===null)return;Z.cur=+i;zsave();rT();revealChip()};
 /* عجلة الماوس على الويندوز تحرّك الشريط أفقيًا */
 chBox.addEventListener("wheel",function(e){if(e.deltaY&&!e.deltaX){chBox.scrollLeft-=e.deltaY;e.preventDefault()}},{passive:false});
+function syncTg(){
+  var a=["zVib","zAVib"],b=["zSnd","zASnd"],i;
+  for(i=0;i<2;i++){$(a[i]).classList.toggle("on",!!Z.vib);$(b[i]).classList.toggle("on",!!Z.snd)}
+}
 function rT(){
   var d=D(),cs=chBox.children,i;
   for(i=0;i<cs.length;i++)cs[i].classList.toggle("on",i===Z.cur);
@@ -739,8 +783,7 @@ function rT(){
   $("zTotal").textContent=d.t;
   $("zAll").textContent=Z.dayTotal;
   $("zFg").style.strokeDashoffset=C*(1-(Z.goal>0?Math.min(d.n/Z.goal,1):0));
-  $("zVib").classList.toggle("on",!!Z.vib);
-  $("zSnd").classList.toggle("on",!!Z.snd);
+  syncTg();
   var sel=$("zGoal"),std=["33","100","1000","0"];
   if(std.indexOf(String(Z.goal))>=0){sel.value=String(Z.goal);$("zCustom").style.display="none"}
   else{sel.value="c";$("zCustom").style.display="";$("zCustom").value=Z.goal}
@@ -764,8 +807,10 @@ function undo(){
 $("zBtn").onclick=tap;
 $("zUndo").onclick=undo;
 $("zReset").onclick=function(){if(confirm("تصفير عداد «"+ZK[Z.cur]+"» ؟")){Z.data[ZK[Z.cur]]={n:0,r:0,t:0};zsave();rT()}};
-$("zVib").onclick=function(){Z.vib=!Z.vib;zsave();rT()};
-$("zSnd").onclick=function(){Z.snd=!Z.snd;zsave();rT()};
+function togVib(){Z.vib=!Z.vib;zsave();syncTg()}
+function togSnd(){Z.snd=!Z.snd;zsave();syncTg()}
+$("zVib").onclick=togVib;$("zAVib").onclick=togVib;
+$("zSnd").onclick=togSnd;$("zASnd").onclick=togSnd;
 $("zGoal").onchange=function(){
   var v=this.value;
   if(v==="c"){$("zCustom").style.display="";$("zCustom").focus()}
@@ -809,31 +854,36 @@ function allDone(k){
   return true;
 }
 function rAd(){
-  var L=adList(akind),P=Z.ad[akind],h="",done=0,first=-1,i;
+  var L=adList(akind),P=Z.ad[akind],box=$("zAList"),i,done=0,first=-1,h="";
   for(i=0;i<L.length;i++){if((P[i]||0)>=L[i][1])done++;else if(first<0)first=i}
-  for(i=0;i<L.length;i++){
-    var c=L[i][1],r=P[i]||0,fin=r>=c;
-    h+='<div class="zcard tap'+(fin?' fin':(i===first?' next':''))+'" data-i="'+i+'" tabindex="0" role="button"><div class="ztx">'+L[i][0]+'</div><div class="zct"><span>'+(c>1?'التكرار: '+c:'مرة واحدة')+'</span><b>'+(fin?'✓':r+' / '+c)+'</b></div></div>';
+  if(box.getAttribute("data-k")!==akind||box.children.length!==L.length){
+    for(i=0;i<L.length;i++)h+='<div class="zcard tap" data-i="'+i+'" tabindex="0" role="button"><div class="ztx">'+L[i][0]+'</div><div class="zct"><span>'+(L[i][1]>1?'التكرار: '+L[i][1]:'مرة واحدة')+'</span><b></b></div>'+(L[i][3]?'<div class="zsrc">'+L[i][3]+'</div>':'')+'</div>';
+    box.innerHTML=h;box.setAttribute("data-k",akind);
   }
-  $("zAList").innerHTML=h;
+  for(i=0;i<L.length;i++){
+    var el=box.children[i],c=L[i][1],r=P[i]||0,fin=r>=c;
+    el.style.setProperty("--p",Math.min(r/c*100,100)+"%");
+    el.className="zcard tap"+(fin?" fin":(i===first?" next":""));
+    el.querySelector("b").textContent=fin?"✓":r+" / "+c;
+  }
   $("zAProg").textContent=(akind==="m"?"أذكار الصباح":"أذكار المساء")+" — خلّصت "+done+" من "+L.length;
   var ks=$("zKinds").children;
   for(i=0;i<ks.length;i++)ks[i].classList.toggle("on",ks[i].getAttribute("data-k")===akind);
+  syncTg();
 }
-function tapAd(i,viaKey){
+function tapAd(i){
   var c=adList(akind)[i][1],P=Z.ad[akind];
   if((P[i]||0)>=c)return;
   P[i]=(P[i]||0)+1;
-  if(P[i]>=c){vib([60,40,60]);beep(700,.15)}else{vib(10);beep(520,.04)}
+  if(P[i]>=c){vib([200,80,200]);beep(880,.4)}else{vib(15);beep(520,.06)}
   zsave();rAd();
-  if(viaKey){var el=$("zAList").children[i];if(el)el.focus()}
 }
 $("zKinds").onclick=function(e){var k=e.target.getAttribute("data-k");if(k){akind=k;rAd()}};
-$("zAList").onclick=function(e){var el=e.target.closest(".zcard");if(el)tapAd(parseInt(el.getAttribute("data-i"),10),false)};
+$("zAList").onclick=function(e){var el=e.target.closest(".zcard");if(el)tapAd(parseInt(el.getAttribute("data-i"),10))};
 $("zAList").onkeydown=function(e){
   if(e.key!=="Enter"&&e.key!==" ")return;
   var el=e.target.closest(".zcard");if(!el)return;
-  e.preventDefault();tapAd(parseInt(el.getAttribute("data-i"),10),true);
+  e.preventDefault();tapAd(parseInt(el.getAttribute("data-i"),10));
 };
 $("zAReset").onclick=function(){if(confirm("إعادة عدّ الأذكار دي من الأول؟")){Z.ad[akind]={};zsave();rAd()}};
 
