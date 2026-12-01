@@ -136,8 +136,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
 .zbtn.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .zcard{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
 .zcard.tap{cursor:pointer;touch-action:manipulation}
-.zcard.next{border-color:var(--gold)}
-.zcard.fin{border-color:var(--gold)}
+.zcard.next{border-color:var(--accent)}
+.zcard.fin{opacity:.3}
 .ztx{font-size:clamp(18px,3.1vh,23px);line-height:2;text-align:center}
 .zct{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:2px}
 .zct b{color:var(--text);font-size:15px;font-variant-numeric:tabular-nums}
@@ -187,8 +187,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
 :root{--gold:#c9a227;--gold-soft:rgba(201,162,39,.22)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#d4af37;--gold-soft:rgba(212,175,55,.26)}}
 :root[data-theme="dark"]{--gold:#d4af37;--gold-soft:rgba(212,175,55,.26)}
-.zcard.tap::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:var(--p,0%);background:var(--gold-soft);transition:width .18s ease;pointer-events:none}
-.zcard.tap>*{position:relative}
 /* ===== صفحة الإعدادات (بدل النافذة العايمة) ===== */
 #pgSet .panel{border:0;background:transparent;max-width:none;max-height:none;overflow:visible;padding:0 0 6px;display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
 #pgSet .panel h3{text-align:center;margin:2px 0 0;font-size:18px}
@@ -203,6 +201,34 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
 @media (min-width:1000px){#pgSet{max-width:900px}#pgSet .panel{grid-template-columns:1fr 1fr}#pgSet .panel h3,#pgSet .done{grid-column:1/-1}}
 @media (max-width:360px){.znav button{font-size:10px}}
 .zsrc{font-size:11px;color:var(--muted);text-align:center;margin-top:3px;line-height:1.7}
+/* ===== بدون تظليل أزرق عند اللمس/الضغط، وشريط ذهبي صغير تحت كل ذكر ===== */
+*{-webkit-tap-highlight-color:transparent}
+.zcard.tap,.zcount,.zchip,.zbtn,.znav button,.zring{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.zcard.tap:focus:not(:focus-visible),.zcount:focus:not(:focus-visible){outline:none}
+.zcard{transition:opacity .3s ease}
+.zpb{height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.zpb i{display:block;height:100%;width:var(--p,0%);background:var(--gold);border-radius:3px;transition:width .18s ease}
+/* ===== صفحة الإعدادات على الموبايل: عمود واحد، عناصر أكبر، وجدول التعديل بشكل رأسي ===== */
+.ztrow{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;margin-top:6px}
+.ztrow .ztime{width:auto;min-width:130px;font-size:16px}
+@media (max-width:600px){
+  #pgSet .zsec{padding:12px}
+  #pgSet .g2{grid-template-columns:1fr}
+  #pgSet .panel select{font-size:16px;min-height:46px}
+  #pgSet .chks{margin-top:2px}
+  #pgSet .panel label.chk{margin:0;min-height:46px;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px;gap:10px}
+  #pgSet .chks>:last-child{border-bottom:0}
+  #pgSet .chk input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+  #pgSet .rw{flex-wrap:wrap;gap:8px}
+  #pgSet .rw .inst{flex:1 1 40%;width:auto;min-height:44px;margin-top:0;font-size:14px}
+  #pgSet #lat,#pgSet #lon{flex:1 1 40%}
+  #pgSet #setll{flex:1 1 100%;width:100%!important}
+  #pgSet .grid3{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:8px 12px;margin-top:6px}
+  #pgSet .grid3>b:nth-child(-n+7){font-size:14px;font-weight:700;color:var(--text);text-align:start}
+  #pgSet .grid3>b:nth-child(8),#pgSet .grid3>b:nth-child(15){font-size:12px;font-weight:400;color:var(--muted);text-align:center}
+  #pgSet .grid3 input{font-size:16px;min-height:42px;padding:6px 4px}
+  #pgSet .ztrow .ztime{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -312,7 +338,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
     <label class="chk"><input type="checkbox" id="zRm"> أذكار الصباح</label>
     <label class="chk"><input type="checkbox" id="zRe"> أذكار المساء</label>
     <label class="chk"><input type="checkbox" id="zRw"> تذكير الورد</label>
-    <div><input type="time" id="zRwT" class="ztime" aria-label="وقت تذكير الورد"></div>
+    <div class="ztrow"><span>وقت تذكير الورد</span><input type="time" id="zRwT" class="ztime"></div>
   </div>
   <div class="rw"><button class="inst sm" id="zRtest">تجربة إشعار</button></div>
   <div class="zsub" style="margin-top:6px">الصباح بعد الفجر بنص ساعة، والمساء بعد العصر بربع ساعة. الإشعارات بتشتغل والتطبيق مفتوح أو شغّال في الخلفية.</div>
@@ -857,7 +883,7 @@ function rAd(){
   var L=adList(akind),P=Z.ad[akind],box=$("zAList"),i,done=0,first=-1,h="";
   for(i=0;i<L.length;i++){if((P[i]||0)>=L[i][1])done++;else if(first<0)first=i}
   if(box.getAttribute("data-k")!==akind||box.children.length!==L.length){
-    for(i=0;i<L.length;i++)h+='<div class="zcard tap" data-i="'+i+'" tabindex="0" role="button"><div class="ztx">'+L[i][0]+'</div><div class="zct"><span>'+(L[i][1]>1?'التكرار: '+L[i][1]:'مرة واحدة')+'</span><b></b></div>'+(L[i][3]?'<div class="zsrc">'+L[i][3]+'</div>':'')+'</div>';
+    for(i=0;i<L.length;i++)h+='<div class="zcard tap" data-i="'+i+'" tabindex="0" role="button"><div class="ztx">'+L[i][0]+'</div><div class="zpb"><i></i></div><div class="zct"><span>'+(L[i][1]>1?'التكرار: '+L[i][1]:'مرة واحدة')+'</span><b></b></div>'+(L[i][3]?'<div class="zsrc">'+L[i][3]+'</div>':'')+'</div>';
     box.innerHTML=h;box.setAttribute("data-k",akind);
   }
   for(i=0;i<L.length;i++){
