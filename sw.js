@@ -1,5 +1,5 @@
 
-var C="prayer-v26.12.3",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-32.png","favicon-48.png","fonts/carlito-400.woff2","fonts/carlito-700.woff2","fonts/noto-ar-400.woff2","fonts/noto-ar-700.woff2","fonts/noto-ar-800.woff2","azan.mp3"];
+var C="prayer-v26.12.4.0.47",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-32.png","favicon-48.png","fonts/carlito-400.woff2","fonts/carlito-700.woff2","fonts/noto-ar-400.woff2","fonts/noto-ar-700.woff2","fonts/noto-ar-800.woff2","azan.mp3"];
 
 self.addEventListener("install",function(e){
   e.waitUntil(

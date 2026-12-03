@@ -282,7 +282,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
 .znav::-webkit-scrollbar{display:none}
 .znav button{flex:none;padding:6px 0 5px;font-size:9px;gap:2px;border-radius:12px}
 .znav .zi{font-size:20px}
-.znav button[data-p="set"]{margin-top:auto}
+.zrail-b{margin-top:auto;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:4px}
+@media (min-width:700px){.zrail-b{gap:4px;padding-top:6px}}
 @media (max-height:620px){.znav button{padding:4px 0 3px}.znav .zi{font-size:18px}}
 @media (min-width:700px){
   .wrap{max-width:900px;gap:12px}
@@ -298,6 +299,14 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
 .zchips .zchip{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.35;min-height:34px;padding:5px 6px;font-size:12.5px;border-radius:12px}
 @media (pointer:coarse){.zchips .zchip{min-height:38px}}
 @media (min-width:700px){.zchips{grid-template-columns:repeat(4,1fr)}}
+/* ===== أزرار المظهر والتثبيت في أول الشريط الجانبي ===== */
+.znav .zrb .ico{font-size:20px}
+.znav .zrb::after{content:attr(data-l)}
+.znav #instBtn{color:var(--text)}
+@media (min-width:700px){.znav .zrb .ico{font-size:24px}}
+@media (max-height:620px){.znav .zrb .ico{font-size:18px}}
+.zicon{min-height:0;width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;font-size:20px}
+@media (pointer:coarse){.zicon{min-height:0;width:42px;height:42px}}
 </style>
 </head>
 <body>
@@ -306,10 +315,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   <div class="hero">
     <div class="top"><span id="city"></span></div>
     <div class="tools">
-      <button class="gear" id="instBtn" aria-label="تثبيت التطبيق" style="display:none"></button>
       <button class="gear" id="stopBtn" aria-label="إيقاف الأذان" style="display:none"></button>
-      <button class="gear" id="themeBtn" aria-label="تغيير المظهر"></button>
-      <button class="gear" id="gear" aria-label="الإعدادات"></button>
+      <button class="gear" id="gear" aria-label="الإعدادات" style="display:none"></button>
     </div>
     <div class="date"><span id="date"></span><span id="hdate"></span></div>
     <div class="mid"><div class="big" id="bigIco"></div><div><div class="nn" id="nn">--</div><div class="nt" id="nt"></div></div></div>
@@ -329,6 +336,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   <div class="zrow"><span>الهدف:</span>
     <select id="zGoal"><option value="33">33</option><option value="100">100</option><option value="1000">1000</option><option value="0">بدون حد</option><option value="c">مخصص…</option></select>
     <input type="number" id="zCustom" min="1" placeholder="الرقم" style="display:none">
+    <button class="zbtn zicon" id="zStatsBtn" title="الإحصائيات" aria-label="الإحصائيات"></button>
   </div>
   <div class="zringbox"><div class="zring">
     <svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="46"/><circle class="fg" id="zFg" cx="50" cy="50" r="46"/></svg>
@@ -352,13 +360,29 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   <div class="zsub" id="zAProg"></div>
   <div class="zcol" id="zAList"></div>
   <div class="zrow" id="zATools">
-    <button class="zbtn" id="zFsDn" aria-label="تصغير الخط">أ−</button>
-    <button class="zbtn" id="zFsUp" aria-label="تكبير الخط">أ+</button>
+    <button class="zbtn zfs-dn" aria-label="تصغير الخط">أ−</button>
+    <button class="zbtn zfs-up" aria-label="تكبير الخط">أ+</button>
     <button class="zbtn" id="zAReset">إعادة العدّ</button>
     <button class="zbtn tg on" id="zAVib">اهتزاز</button>
     <button class="zbtn tg on" id="zASnd">صوت</button>
   </div>
   <div class="zsub">اضغط على الذكر لتعدّه · ☆ للمفضلة · الصيغ مأخوذة من الأذكار المشهورة، راجع مصدرك للتأكد</div>
+</div>
+
+<div class="pg zpg" id="pgDua">
+  <div class="ztitle">الأدعية</div>
+  <div class="zsub" id="zDProg"></div>
+  <div class="zcol" id="zDList"></div>
+  <div class="zrow"><button class="zbtn zfs-dn" aria-label="تصغير الخط">أ−</button><button class="zbtn zfs-up" aria-label="تكبير الخط">أ+</button></div>
+  <div class="zsub">☆ للمفضلة · الدعوات القرآنية مكتوبة معاها السورة والآية، راجعها قبل الاعتماد</div>
+</div>
+
+<div class="pg zpg" id="pgNames">
+  <div class="ztitle">أسماء الله الحسنى</div>
+  <div class="zsub" id="zNProg"></div>
+  <div class="zcol" id="zNList"></div>
+  <div class="zrow"><button class="zbtn zfs-dn" aria-label="تصغير الخط">أ−</button><button class="zbtn zfs-up" aria-label="تكبير الخط">أ+</button></div>
+  <div class="zsub">القائمة المشهورة، وقوائم العلماء بتختلف شوية. المعاني تفسير مختصر، راجع كتب شرح الأسماء.</div>
 </div>
 
 <div class="pg zpg" id="pgWird">
@@ -370,7 +394,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   <div class="zwc" id="zAModes"></div>
   <div class="zhero" id="zACard"></div>
   <div class="zrow" id="zANav"></div>
-  <div class="zrow"><button class="zbtn" id="zFsDn2" aria-label="تصغير الخط">أ−</button><button class="zbtn" id="zFsUp2" aria-label="تكبير الخط">أ+</button></div>
+  <div class="zrow"><button class="zbtn zfs-dn" aria-label="تصغير الخط">أ−</button><button class="zbtn zfs-up" aria-label="تكبير الخط">أ+</button></div>
 </div>
 
 <div class="pg zpg" id="pgTrack"><div class="zcol" id="zTrk"></div></div>
@@ -411,7 +435,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   <input type="file" id="fileIn" accept="audio/*" style="display:none">
   <div class="rw"><button class="inst sm" id="pick">اختيار ملف</button><button class="inst sm" id="defA">الافتراضي</button><button class="inst sm" id="test">تجربة</button></div>
   </div>
-  <div class="zsec"><div class="zsh">تذكيرات المسبحة (إشعارات)</div>
+  <div class="zsec"><div class="zsh">تذكيرات السبحة (إشعارات)</div>
   <div class="g2 chks">
     <label class="chk"><input type="checkbox" id="zRm"> أذكار الصباح</label>
     <label class="chk"><input type="checkbox" id="zRe"> أذكار المساء</label>
@@ -426,7 +450,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
   <div class="zsec"><div class="zsh">نسخة احتياطية</div>
   <div class="rw"><button class="inst sm" id="zBkExp">تصدير البيانات</button><button class="inst sm" id="zBkImp">استيراد نسخة</button></div>
   <input type="file" id="zBkFile" accept="application/json,.json" style="display:none">
-  <div class="zsub" style="margin-top:6px">بتحفظ الإعدادات وبيانات المسبحة والورد والمتتبع والمفضلة في ملف. صوت الأذان المخصص مش داخل في النسخة.</div>
+  <div class="zsub" style="margin-top:6px">بتحفظ الإعدادات وبيانات السبحة والورد والمتتبع والمفضلة في ملف. صوت الأذان المخصص مش داخل في النسخة.</div>
   </div>
   <button class="done" id="done">رجوع للمواقيت</button>
 </div></div>
@@ -435,15 +459,20 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex
 
 <nav class="znav" id="zNav" aria-label="التنقل">
   <button data-p="pray" class="on"><span class="zi"></span>المواقيت</button>
-  <button data-p="tasbih"><span class="zi"></span>المسبحة</button>
+  <button data-p="tasbih"><span class="zi"></span>السبحة</button>
   <button data-p="adhkar"><span class="zi"></span>الأذكار</button>
+  <button data-p="dua"><span class="zi"></span>الأدعية</button>
+  <button data-p="names"><span class="zi"></span>الأسماء</button>
   <button data-p="wird"><span class="zi"></span>الورد</button>
   <button data-p="ayah"><span class="zi"></span>الآية</button>
   <button data-p="track"><span class="zi"></span>المتتبع</button>
   <button data-p="qibla"><span class="zi"></span>القبلة</button>
   <button data-p="zakat"><span class="zi"></span>الزكاة</button>
-  <button data-p="stats"><span class="zi"></span>الإحصاء</button>
-  <button data-p="set"><span class="zi"></span>الإعدادات</button>
+  <div class="zrail-b">
+    <button class="zrb" id="instBtn" data-l="تثبيت" aria-label="تثبيت التطبيق" style="display:none"></button>
+    <button class="zrb" id="themeBtn" data-l="المظهر" aria-label="تغيير المظهر"></button>
+    <button data-p="set"><span class="zi"></span>الإعدادات</button>
+  </div>
 </nav>
 </div>
 <button id="stopFloat" aria-label="إيقاف الأذان"></button>
@@ -739,7 +768,7 @@ function isDark(){return S.theme==="dark"||(S.theme==="auto"&&matchMedia("(prefe
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}
 </script>
 <script>
-/* ===== المسبحة + الأذكار + الورد + المزيد + التذكيرات (مضافة) ===== */
+/* ===== السبحة + الأذكار + الورد + المزيد + التذكيرات (مضافة) ===== */
 var ZPG="pray";
 function zStopSync(){var f=document.getElementById("stopFloat"),s=document.getElementById("stopBtn");if(f&&s)f.style.display=(s.style.display==="flex"&&ZPG!=="pray")?"flex":"none"}
 (function(){
@@ -926,6 +955,8 @@ var ZI={
   pray:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   tasbih:svg('<circle cx="12" cy="4" r="1.5"/><circle cx="18" cy="7.5" r="1.5"/><circle cx="18" cy="14.5" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="6" cy="14.5" r="1.5"/><circle cx="6" cy="7.5" r="1.5"/><path d="M12 19.5V22"/>'),
   adhkar:ICONS.sunrise,
+  dua:svg('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+  names:svg('<path d="M12 3l2.2 3.8 4.3-.8-.8 4.3L21 12l-3.3 1.7.8 4.3-4.3-.8L12 21l-2.2-3.8-4.3.8.8-4.3L3 12l3.3-1.7-.8-4.3 4.3.8z"/>'),
   wird:svg('<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'),
   more:svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
   set:ICONS.gear,
@@ -939,15 +970,15 @@ var IC={
   star:svg('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
   copy:svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>')
 };
-var nbs=document.querySelectorAll("#zNav button"),ni;
+var nbs=document.querySelectorAll("#zNav button[data-p]"),ni;
 for(ni=0;ni<nbs.length;ni++)nbs[ni].querySelector(".zi").innerHTML=ZI[nbs[ni].getAttribute("data-p")];
 $("stopFloat").innerHTML=ICONS.stop;
 $("stopFloat").onclick=function(){stopAzan()};
 
 /* ---------- التنقل بين الصفحات ---------- */
 /* الصفحات الفرعية بتبقى "المزيد" مضاءة في الشريط */
-var NAVMAP={};
-var renders={pray:function(){},tasbih:rT,adhkar:rAd,wird:rW,ayah:rAy,track:rTrk,qibla:rQib,zakat:rZk,stats:rSt,set:function(){}};
+var NAVMAP={stats:"tasbih"};
+var renders={pray:function(){},tasbih:rT,adhkar:rAd,dua:rDu,names:rNm,wird:rW,ayah:rAy,track:rTrk,qibla:rQib,zakat:rZk,stats:rSt,set:function(){}};
 var akind=null;
 function cap(p){return p.charAt(0).toUpperCase()+p.slice(1)}
 function defKind(){
@@ -969,16 +1000,16 @@ function go(p){
   var pg=$("pg"+cap(p));if(pg)pg.scrollTop=0;
 }
 /* الإعدادات صفحة كاملة بدل النافذة العايمة */
-$("gear").onclick=function(){go("set")};
 $("done").addEventListener("click",function(){go("pray")});
 document.addEventListener("keydown",function(e){
   if(e.key!=="Escape")return;
   if(ZPG==="set")go("pray");
 });
-$("zNav").onclick=function(e){var b=e.target.closest("button");if(b)go(b.getAttribute("data-p"))};
+$("zNav").onclick=function(e){var b=e.target.closest("button[data-p]");if(b)go(b.getAttribute("data-p"))};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(b.getAttribute("data-go"))});
 setInterval(function(){if(chkDay()&&ZPG!=="pray")renders[ZPG]()},30000);
 
-/* ---------- المسبحة ---------- */
+/* ---------- السبحة ---------- */
 var C=2*Math.PI*46;
 $("zFg").style.strokeDasharray=C;
 function D(){var z=ZK[Z.cur];if(!Z.data[z])Z.data[z]={n:0,r:0,t:0};return Z.data[z]}
@@ -1068,11 +1099,11 @@ $("zANav").onclick=function(e){
   zsave();rAy();
 };
 
-/* ---------- مكتبة الأذكار ---------- */
+/* ---------- مكتبة الأذكار والأدعية والأسماء ---------- */
 var LIB=AD.concat(SL,WK,PR,DU,NM);
 LIB.forEach(function(x){x.id=hid(x[0])});
-var KINDS=[["m","الصباح"],["e","المساء"],["s","النوم"],["w","الاستيقاظ"],["p","بعد الصلاة"],["d","أدعية"],["n","أسماء الله"],["f","★ المفضلة"]];
-var KLABEL={m:"أذكار الصباح",e:"أذكار المساء",s:"أذكار النوم",w:"أذكار الاستيقاظ",p:"أذكار بعد الصلاة",d:"أدعية",n:"أسماء الله الحسنى",f:"المفضلة"};
+var KINDS=[["m","الصباح"],["e","المساء"],["s","النوم"],["w","الاستيقاظ"],["p","بعد الصلاة"],["f","★ المفضلة"]];
+var KLABEL={m:"أذكار الصباح",e:"أذكار المساء",s:"أذكار النوم",w:"أذكار الاستيقاظ",p:"أذكار بعد الصلاة",d:"الأدعية",n:"أسماء الله الحسنى",f:"المفضلة"};
 $("zKinds").innerHTML=KINDS.map(function(k){return'<button class="zchip" data-k="'+k[0]+'">'+k[1]+'</button>'}).join("");
 function adList(k){
   if(k==="m"||k==="e")return LIB.filter(function(x){return x[2]==="b"||x[2]===k});
@@ -1091,9 +1122,10 @@ function allDone(k){
   for(i=0;i<L.length;i++)if(L[i][1]>0&&(P[L[i].id]||0)<L[i][1])return false;
   return true;
 }
-function rAd(){
-  var L=adList(akind),P=Z.ad[akind]||(Z.ad[akind]={}),box=$("zAList"),i,done=0,cnt=0,first=-1,h="";
-  var sig=akind+":"+L.map(function(x){return x.id}).join(",");
+/* يرسم قايمة من نوع معيّن داخل الحاوية box ويكتب الملخص في prog */
+function renderLib(box,prog,kind){
+  var L=adList(kind),P=Z.ad[kind]||(Z.ad[kind]={}),i,done=0,cnt=0,first=-1,h="";
+  var sig=kind+":"+L.map(function(x){return x.id}).join(",");
   for(i=0;i<L.length;i++){
     var c=L[i][1];
     if(c>0){cnt++;if((P[L[i].id]||0)>=c)done++;else if(first<0)first=i}
@@ -1121,42 +1153,58 @@ function rAd(){
       el.querySelector("b").textContent=fin?"✓":r+" / "+c2;
     }
   }
-  $("zAProg").textContent=KLABEL[akind]+(cnt?" — خلّصت "+done+" من "+cnt:" — "+L.length+(L.length===1?" عنصر":" عناصر"));
-  var ks=$("zKinds").children;
+  prog.textContent=KLABEL[kind]+(cnt?" — خلّصت "+done+" من "+cnt:" — "+L.length+(L.length===1?" عنصر":" عناصر"));
+  return cnt;
+}
+function rAd(){
+  var cnt=renderLib($("zAList"),$("zAProg"),akind),i,ks=$("zKinds").children;
   for(i=0;i<ks.length;i++)ks[i].classList.toggle("on",ks[i].getAttribute("data-k")===akind);
   $("zAReset").style.display=cnt?"":"none";
   syncTg();
 }
-function tapAd(i){
-  var L=adList(akind),it=L[i];if(!it||it[1]<=0)return;
-  var P=Z.ad[akind]||(Z.ad[akind]={}),c=it[1];
+function rDu(){renderLib($("zDList"),$("zDProg"),"d")}
+function rNm(){renderLib($("zNList"),$("zNProg"),"n")}
+function tapLib(kind,i,redraw){
+  var L=adList(kind),it=L[i];if(!it||it[1]<=0)return;
+  var P=Z.ad[kind]||(Z.ad[kind]={}),c=it[1];
   if((P[it.id]||0)>=c)return;
   P[it.id]=(P[it.id]||0)+1;
   if(P[it.id]>=c){vib([200,80,200]);beep(880,.4)}else{vib(15);beep(520,.06)}
-  zsave();rAd();
+  zsave();redraw();
 }
-function toggleFav(it){
+function toggleFav(it,redraw){
   if(Z.fav[it.id])delete Z.fav[it.id];else Z.fav[it.id]=1;
-  zsave();rAd();toast(Z.fav[it.id]?"اتضافت للمفضلة":"اتشالت من المفضلة");
+  zsave();redraw();toast(Z.fav[it.id]?"اتضافت للمفضلة":"اتشالت من المفضلة");
 }
 function itemText(it){return it[2]==="n"?it[0]+" — "+it[3]:it[0]+(it[3]?"\n— "+it[3]:"")}
+function bindLib(box,getKind,redraw){
+  box.onclick=function(e){
+    var el=e.target.closest(".zcard");if(!el)return;
+    var i=parseInt(el.getAttribute("data-i"),10),it=adList(getKind())[i];if(!it)return;
+    var a=e.target.closest("[data-act]");
+    if(a){if(a.getAttribute("data-act")==="fav")toggleFav(it,redraw);else copyText(itemText(it));return}
+    tapLib(getKind(),i,redraw);
+  };
+  box.onkeydown=function(e){
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    if(e.target.closest("button"))return;
+    var el=e.target.closest(".zcard");if(!el)return;
+    e.preventDefault();tapLib(getKind(),parseInt(el.getAttribute("data-i"),10),redraw);
+  };
+}
+bindLib($("zAList"),function(){return akind},rAd);
+bindLib($("zDList"),function(){return "d"},rDu);
+bindLib($("zNList"),function(){return "n"},rNm);
 $("zKinds").onclick=function(e){var k=e.target.getAttribute("data-k");if(k){akind=k;rAd();$("pgAdhkar").scrollTop=0}};
-$("zAList").onclick=function(e){
-  var el=e.target.closest(".zcard");if(!el)return;
-  var i=parseInt(el.getAttribute("data-i"),10),it=adList(akind)[i];if(!it)return;
-  var a=e.target.closest("[data-act]");
-  if(a){if(a.getAttribute("data-act")==="fav")toggleFav(it);else copyText(itemText(it));return}
-  tapAd(i);
-};
-$("zAList").onkeydown=function(e){
-  if(e.key!=="Enter"&&e.key!==" ")return;
-  if(e.target.closest("button"))return;
-  var el=e.target.closest(".zcard");if(!el)return;
-  e.preventDefault();tapAd(parseInt(el.getAttribute("data-i"),10));
-};
 $("zAReset").onclick=function(){if(confirm("إعادة عدّ الأذكار دي من الأول؟")){Z.ad[akind]={};zsave();rAd()}};
-$("zFsDn").onclick=$("zFsDn2").onclick=function(){setFs(Z.fs-1)};
-$("zFsUp").onclick=$("zFsUp2").onclick=function(){setFs(Z.fs+1)};
+(function(){
+  var dn=document.querySelectorAll(".zfs-dn"),up=document.querySelectorAll(".zfs-up"),i;
+  for(i=0;i<dn.length;i++)dn[i].onclick=function(){setFs(Z.fs-1)};
+  for(i=0;i<up.length;i++)up[i].onclick=function(){setFs(Z.fs+1)};
+})();
+/* زرار الإحصائيات جوه صفحة السبحة */
+$("zStatsBtn").innerHTML=ZI.stats;
+$("zStatsBtn").onclick=function(){go("stats")};
 
 /* ---------- الورد اليومي ---------- */
 var wsel=30;
@@ -1237,7 +1285,7 @@ $("zWBox").onclick=function(e){
 };
 
 
-function backRow(t){return'<div class="ztitle">'+t+'</div>'}
+function backRow(t,to,lbl){return to?'<div class="zback"><button class="zbtn" data-go="'+to+'">→ '+lbl+'</button><div class="ztitle">'+t+'</div></div>':'<div class="ztitle">'+t+'</div>'}
 var WD=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
 function wdOf(dn){return new Date(dn*864e5).getUTCDay()}
 
@@ -1383,7 +1431,7 @@ function zkCalc(){
 $("zZk").addEventListener("input",function(e){if(e.target.closest(".zf"))zkCalc()});
 $("zZk").addEventListener("change",function(e){if(e.target.closest(".zf"))zkCalc()});
 
-/* ---------- إحصائيات المسبحة ---------- */
+/* ---------- إحصائيات السبحة ---------- */
 function rSt(){
   var dn=dayNum(),i,days=[],max=1,wk=0,best=0;
   for(i=6;i>=0;i--){var d=dn-i,v=Z.hist[d]||0;days.push([d,v]);if(v>max)max=v;wk+=v;if(v>best)best=v}
@@ -1392,7 +1440,7 @@ function rSt(){
   while(Z.hist[d0]>0&&streak<500){streak++;d0--}
   var all=0,top=null,k;
   for(k in Z.data){all+=Z.data[k].t||0;if(!top||(Z.data[k].t||0)>(Z.data[top].t||0))top=k}
-  var h=backRow("إحصائيات المسبحة")+'<div class="zbars">';
+  var h=backRow("إحصائيات السبحة","tasbih","السبحة")+'<div class="zbars">';
   days.forEach(function(x){h+='<div class="zbc"><b>'+x[1]+'</b><div class="zbt"><i style="height:'+(x[1]>0?Math.max(4,x[1]/max*100):0)+'%"></i></div><span>'+WD[wdOf(x[0])]+'</span></div>'});
   h+='</div><div class="zstats"><div class="zst"><b>'+wk+'</b><span>تسبيح آخر ٧ أيام</span></div><div class="zst"><b>'+streak+'</b><span>أيام متتالية</span></div><div class="zst"><b>'+best+'</b><span>أفضل يوم</span></div></div>'
     +'<div class="zcard"><div class="zkr2"><span>إجمالي التسبيح</span><b>'+fnum(all)+'</b></div>'
@@ -1501,7 +1549,7 @@ $("zBkFile").onchange=function(){
       var ks=["prayerSettings","tasbihData"].filter(function(k){return typeof o.data[k]==="string"});
       if(!ks.length)throw 0;
       ks.forEach(function(k){JSON.parse(o.data[k])});
-      if(!confirm("هيتم استبدال الإعدادات وبيانات المسبحة الحالية بالنسخة دي. نكمّل؟"))return;
+      if(!confirm("هيتم استبدال الإعدادات وبيانات السبحة الحالية بالنسخة دي. نكمّل؟"))return;
       importing=true;
       ks.forEach(function(k){localStorage.setItem(k,o.data[k])});
       location.reload();
